@@ -8,6 +8,7 @@ DROP POLICY IF EXISTS "Auth users insert chat-media" ON storage.objects;
 DROP POLICY IF EXISTS chat_media_upload ON storage.objects;
 DROP POLICY IF EXISTS "Auth users insert reels" ON storage.objects;
 DROP POLICY IF EXISTS reels_upload ON storage.objects;
+DROP POLICY IF EXISTS reels_delete ON storage.objects;
 DROP POLICY IF EXISTS "Auth users insert stories" ON storage.objects;
 DROP POLICY IF EXISTS stories_insert ON storage.objects;
 DROP POLICY IF EXISTS avatars_insert ON storage.objects;

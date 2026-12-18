@@ -571,7 +571,7 @@ export default function ProfileView({
                       const file = e.target.files?.[0];
                       if (!file) return;
                       const ext = file.name.split('.').pop();
-                      const path = `reels/${user.id}/${Date.now()}.${ext}`;
+                      const path = `${user.id}/${Date.now()}.${ext}`;
                       const { error } = await supabase.storage.from('reels').upload(path, file);
                       if (error) { console.error(error); return; }
                       const { data: { publicUrl } } = supabase.storage.from('reels').getPublicUrl(path);

@@ -65,11 +65,17 @@ export function useStorage() {
     }
 
     const { data: { user } } = await supabase.auth.getUser();
-    const uid = user?.id ?? 'anon';
+    if (!user) throw new Error('You must be signed in to upload files.');
 
-    const filePath = folder
-      ? `${folder}/${Date.now()}_${file.name}`
-      : `${uid}/${Date.now()}_${file.name}`;
+    const folderSegments = (folder || '').split('/').filter(Boolean);
+    if (folderSegments.some((segment) =>
+      segment === '.' || segment === '..' || !/^[a-zA-Z0-9_-]+$/.test(segment)
+    )) {
+      throw new Error('Invalid upload folder.');
+    }
+
+    const safeFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_') || 'upload';
+    const filePath = [user.id, ...folderSegments, `${Date.now()}_${safeFileName}`].join('/');
 
     const { error: uploadError } = await supabase.storage
       .from(bucketName)
